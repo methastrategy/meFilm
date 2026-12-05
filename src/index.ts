@@ -13,7 +13,7 @@ export const APP_METADATA = {
   tagline: 'Multi-Track Non-Linear Video Editor & Lossless Slicer',
   category: 'VIDEO_MOTION',
   version: '1.0.0',
-  status: 'production',
+  status: 'preview',
   inspiredBy: 'Adobe Premiere / FilmCraft / OpenShot (OpenShot/openshot-qt)',
   supportedExtensions: [".mp4",".mov",".webm",".mkv",".meproject"],
   privacyInvariant: '100% In-Device RAM Privacy (Zero-Cloud Upload)'
@@ -27,45 +27,55 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
   const shell = new StudioShell({
     appId: 'mefilm',
     appName: 'meFilm',
-    appTag: 'Premiere Pro',
+    appTag: 'Preview',
+    showUpdateBtn: false,
+    autoSteamStartup: false,
     version: '1.0.0',
     documentTitle: 'meFilm Studio — Multi-Track Non-Linear Video Editor & Lossless Slicer',
     theme: 'navy-black',
     menu: [
     {
         "id": "file",
+        "disabled": true,
         "label": "File",
         "items": [
             {
                 "id": "import",
+                "disabled": true,
                 "label": "Import Footage..."
             },
             {
                 "id": "export",
+                "disabled": true,
                 "label": "Export Sequence (MP4)..."
             }
         ]
     },
     {
         "id": "sequence",
+        "disabled": true,
         "label": "Sequence",
         "items": [
             {
                 "id": "render",
+                "disabled": true,
                 "label": "Render In/Out"
             },
             {
                 "id": "razor",
+                "disabled": true,
                 "label": "Razor at Playhead (C)"
             }
         ]
     },
     {
         "id": "help",
+        "disabled": true,
         "label": "Help",
         "items": [
             {
                 "id": "check-updates",
+                "disabled": true,
                 "label": "Check for Updates..."
             }
         ]
@@ -78,22 +88,27 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         "tools": [
             {
                 "id": "tool-import",
+                "disabled": true,
                 "label": "Import Clip"
             },
             {
                 "id": "tool-razor",
+                "disabled": true,
                 "label": "Razor (C)"
             },
             {
                 "id": "tool-ripple",
+                "disabled": true,
                 "label": "Ripple Delete"
             },
             {
                 "id": "tool-keyframe",
+                "disabled": true,
                 "label": "Add Keyframe"
             },
             {
                 "id": "tool-render",
+                "disabled": true,
                 "label": "Export MP4"
             }
         ]
@@ -108,7 +123,7 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         content: "\n      <div style=\"display: flex; flex-direction: column; gap: 8px; padding: 10px; font-size: 11px;\">\n        <div style=\"font-weight: 600; color: #f59e0b;\">Media Bins</div>\n        <div style=\"padding: 6px; background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); border-radius: 4px; color: #f1f5f9;\">🎬 Scene_01_A_Roll.mp4</div>\n        <div style=\"padding: 6px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; color: #94a3b8;\">🎬 Scene_01_B_Roll.mp4</div>\n        <div style=\"padding: 6px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; color: #94a3b8;\">🎵 Soundtrack_Master.wav</div>\n      </div>\n    "
       },
       center: {
-        content: "\n      <div style=\"display: flex; flex-direction: column; width: 100%; height: 100%;\">\n        <div style=\"flex: 1; display: flex; align-items: center; justify-content: center; background: #05070a; border-bottom: 1px solid rgba(255,255,255,0.08);\">\n          <div style=\"width: 70%; aspect-ratio: 16/9; background: #0e131d; border: 1px solid #f59e0b; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #f1f5f9; font-size: 13px;\">\n            4K UHD Hardware-Accelerated Stage\n          </div>\n        </div>\n        <div style=\"height: 120px; background: #0b0f17; padding: 8px; display: flex; flex-direction: column; gap: 6px;\">\n          <div style=\"font-size: 10px; color: #64748b; font-family: monospace;\">00:01:24:18 / 00:05:00:00 · 60.00 fps</div>\n          <div style=\"height: 24px; background: rgba(245,158,11,0.2); border: 1px solid #f59e0b; border-radius: 3px; font-size: 10px; color: #f59e0b; padding: 4px;\">V1: Scene_01_A_Roll.mp4</div>\n          <div style=\"height: 24px; background: rgba(59,130,246,0.2); border: 1px solid #3b82f6; border-radius: 3px; font-size: 10px; color: #60a5fa; padding: 4px;\">A1: Dialogue_Stereo.wav</div>\n        </div>\n      </div>\n    "
+        content: "\n      <div style=\"display: flex; flex-direction: column; width: 100%; height: 100%;\">\n        <div style=\"flex: 1; display: flex; align-items: center; justify-content: center; background: #05070a; border-bottom: 1px solid rgba(255,255,255,0.08);\">\n          <div style=\"width: 70%; aspect-ratio: 16/9; background: #0e131d; border: 1px solid #f59e0b; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #f1f5f9; font-size: 13px;\">\n            Preview • Video editing layout sample\n          </div>\n        </div>\n        <div style=\"height: 120px; background: #0b0f17; padding: 8px; display: flex; flex-direction: column; gap: 6px;\">\n          <div style=\"font-size: 10px; color: #64748b; font-family: monospace;\">00:01:24:18 / 00:05:00:00 · 60.00 fps</div>\n          <div style=\"height: 24px; background: rgba(245,158,11,0.2); border: 1px solid #f59e0b; border-radius: 3px; font-size: 10px; color: #f59e0b; padding: 4px;\">V1: Scene_01_A_Roll.mp4</div>\n          <div style=\"height: 24px; background: rgba(59,130,246,0.2); border: 1px solid #3b82f6; border-radius: 3px; font-size: 10px; color: #60a5fa; padding: 4px;\">A1: Dialogue_Stereo.wav</div>\n        </div>\n      </div>\n    "
       },
       right: {
         title: 'Inspector & Effects',
@@ -132,16 +147,6 @@ export function createStudioShell(target?: HTMLElement | string): StudioShell {
         "content": "3840 x 2160 @ 60.00 fps · Drop-Frame TC"
     }
 ]
-    },
-    update: {
-      currentVersion: '1.0.0',
-      latestVersion: '1.0.0',
-      releaseDate: '2026-11-23',
-      changelog: [
-        'Initialized with centralized @mecraft/studio-shell standard',
-        '3-Pane professional desktop cockpit layout',
-        '100% In-Device RAM Privacy verification'
-      ]
     }
   });
 
