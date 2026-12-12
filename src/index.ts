@@ -1,7 +1,7 @@
 /**
  * @file meFilm (mefilm)
  * meFilm Studio — Multi-Track Non-Linear Video Editor & Lossless Slicer
- * Part of meCraft Creative & Document Suite
+ * Part of meApp Creative & Document Suite
  */
 
 import { StudioShell } from '@mecraft/studio-shell';
